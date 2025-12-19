@@ -1,0 +1,28 @@
+{% extends "base.html" %}  
+{%load static%}  
+{%block title %} index {% endblock%}
+{%block css%} <link rel="stylesheet" href="{%static 'blog\css\style.css'%}"> {%endblock%}
+  {% block content%} 
+ 
+   <div class="container mt-5">
+    <div class="row">
+        <!-- Sol Menü -->
+        <div class="col-3">
+            <h5>MENÜ</h5>
+            <hr>
+           {%include 'partials\_categories.html'%}
+        </div>
+        <!-- Sağ İçerik -->
+        <div class="col-9">
+              <h5>Home Page</h5>
+              <hr>
+              {% for blog in blogs%}
+                {%if blog.is_home and blog.is_active%}
+                  {%include 'blog\partials\_blog.html'%}
+                {%endif%}
+              {%endfor%}
+            
+        </div>
+
+
+{% endblock%}

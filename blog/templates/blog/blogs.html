@@ -1,0 +1,28 @@
+    {% extends "base.html" %}
+  
+{%block title %} Blogs {% endblock%}
+
+  {% block content%}
+       <div class="container mt-5">
+    <div class="row">
+        <!-- Sol Menü -->
+        <div class="col-3">
+            <h5>MENÜ</h5>
+            <hr>
+           {%include 'partials\_categories.html'%}
+        </div>
+        <!-- Sağ İçerik -->
+        <div class="col-9">
+              <h5>All Blogs</h5>
+              <hr>
+              {% for blog in blogs %}
+                {% include 'blog/partials/_blog.html' %}
+            {% empty %}
+                <div class="alert alert-info" role="alert">
+                    There are no blogs in this category.
+                </div>
+            {% endfor %}
+
+        </div>
+
+ {% endblock%}
